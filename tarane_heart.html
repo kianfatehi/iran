@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>tarane ❤️</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:100vw;height:100vh;overflow:hidden;background:#000;display:flex;justify-content:center;align-items:center;font-family:Arial,sans-serif}
+#heart{position:relative;width:700px;height:650px}
+.word{position:absolute;color:#ff8fc7;font-size:15px;font-weight:bold;white-space:nowrap;text-shadow:0 0 5px #fff,0 0 10px #ff4fa3,0 0 20px #ff1493,0 0 35px #ff1493;animation:move 3s ease-in-out infinite alternate}
+@keyframes move{from{margin-left:-8px}to{margin-left:8px}}
+.flower{position:absolute;left:50%;top:50%;width:150px;height:150px;transform:translate(-50%,-50%);z-index:100;display:flex;justify-content:center;align-items:center;animation:flowerMove 2s ease-in-out infinite alternate}
+.flower::before{content:"🌸";position:absolute;font-size:130px;filter:drop-shadow(0 0 5px white) drop-shadow(0 0 15px #ff4fa3) drop-shadow(0 0 30px #ff1493)}
+.flower-name{position:relative;z-index:10;color:white;font-size:17px;font-weight:bold;text-shadow:0 0 5px #ff1493,0 0 10px #ff1493,0 0 20px #ff1493;transform:translateY(2px)}
+@keyframes flowerMove{from{transform:translate(-50%,-50%) scale(1)}to{transform:translate(-50%,-50%) scale(1.08)}}
+</style>
+</head>
+<body>
+<div id="heart"><div class="flower"><div class="flower-name">tarane</div></div></div>
+<script>
+const heart=document.getElementById("heart"),centerX=350,centerY=320;
+let i=0;
+for(let t=0;t<Math.PI*2;t+=0.045){
+ const x=16*Math.pow(Math.sin(t),3);
+ const y=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);
+ const word=document.createElement("span");
+ word.className="word"; word.innerText="tarane";
+ const scale=17;
+ word.style.left=(centerX+x*scale)+"px";
+ word.style.top=(centerY-y*scale)+"px";
+ word.style.animationDelay=(i*-0.05)+"s";
+ word.style.animationDuration=(2+Math.random()*2)+"s";
+ heart.appendChild(word); i++;
+}
+</script>
+</body>
+</html>
